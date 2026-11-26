@@ -1,0 +1,15 @@
+# Private keys
+/Modules/EC2/Key-Pair/Chatly-key.pem
+*.pem
+.terraform.lock.hcl
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+
+# Logs
+*.log
