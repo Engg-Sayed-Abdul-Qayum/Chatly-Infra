@@ -26,7 +26,7 @@ sudo apt install jenkins -y
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 
 # --------------------------------------------------------------------------
-# 4. Jenkins Installation Done now Docker Installation starting
+# 4. Jenkins Installation Done Now Setting the Ubuntu User Password
 # --------------------------------------------------------------------------
 
-./Docker.sh
+./ubuntu.sh
