@@ -28,7 +28,7 @@ https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME:-$VERSION_CODENAME} s
   $SUDO apt-get update -y
   $SUDO apt-get install -y docker-ce docker-ce-cli containerd.io \
     docker-buildx-plugin docker-compose-plugin
-fi
+fi 
 
 log "Enabling and starting Docker"
 $SUDO systemctl enable --now docker

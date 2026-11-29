@@ -24,4 +24,4 @@ npm --version
 # 5. Node is Installed and Now Seeing Jenkins Installation Key
 # --------------------------------------------------------------------------
 
-sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword 

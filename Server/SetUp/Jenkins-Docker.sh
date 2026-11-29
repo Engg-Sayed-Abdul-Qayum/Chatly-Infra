@@ -24,4 +24,4 @@ sudo -u jenkins -H docker version
 # 2. Added Jenkins user to Docker group and Now Installing Node.js inside the Server
 # ------------------------------------------------------------------------------------
 
-./Node.sh
+./Node.sh 

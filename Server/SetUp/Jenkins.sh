@@ -29,4 +29,4 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 # 4. Jenkins Installation Done Now Setting the Ubuntu User Password
 # --------------------------------------------------------------------------
 
-./ubuntu.sh
+./ubuntu.sh 
