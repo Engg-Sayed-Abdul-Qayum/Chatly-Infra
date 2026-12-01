@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# This script is used to install Docker on Ubuntu.
+# This script is used to install Docker on Ubuntu and Adding Ubuntu User to Docker Group.
 
 set -euo pipefail
 

@@ -1,32 +1,69 @@
-# This Script is used to Install Jenkins inside the Server only.
-
 #!/bin/bash
 
-# ---------------------------------------------------------------------------
-# 1. Jenkins packages
-# ---------------------------------------------------------------------------
-sudo apt update
-sudo apt install fontconfig openjdk-21-jre -y
+# This script is used to install Jenkins on Ubuntu.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# ==================================================
+# 1. Root Permission Verification
+# ==================================================
+
+if [[ $EUID -ne 0 ]]; then
+    echo "Please execute using sudo bash Jenkins.sh"
+    exit 1
+fi
+
+# ==================================================
+# 2. Jenkins Required Packages
+# ==================================================
+
+echo "Installing required packages..."
+
+apt-get update
+apt-get install -y fontconfig openjdk-21-jre curl ca-certificates
+
 java -version
 
-# ---------------------------------------------------------------------------
-# 2. Jenkins Installation
-# ---------------------------------------------------------------------------
-sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
-  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
-echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
-  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
-  /etc/apt/sources.list.d/jenkins.list > /dev/null
-sudo apt update
-sudo apt install jenkins -y
+# ==================================================
+# 3. Jenkins Repository Configuration
+# ==================================================
 
-# ---------------------------------------------------------------------------
-# 3. Jenkins Installation Key
-# ---------------------------------------------------------------------------
-sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+echo "Configuring Jenkins repository..."
 
-# --------------------------------------------------------------------------
-# 4. Jenkins Installation Done Now Setting the Ubuntu User Password
-# --------------------------------------------------------------------------
+install -d -m 0755 /etc/apt/keyrings
 
-./ubuntu.sh 
+curl -fsSL \
+https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key \
+-o /etc/apt/keyrings/jenkins-keyring.asc
+
+echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" \
+> /etc/apt/sources.list.d/jenkins.list
+
+# ==================================================
+# 4. Jenkins Installation
+# ==================================================
+
+apt-get update
+apt-get install -y jenkins
+
+# ==================================================
+# 5. Jenkins Service Configuration
+# ==================================================
+
+systemctl enable --now jenkins
+
+# ==================================================
+# 6. Jenkins Installation Verification
+# ==================================================
+
+systemctl is-active jenkins
+
+echo "Jenkins installation completed."
+
+# ==================================================
+# 7. Ubuntu Password Configuration
+# ==================================================
+
+bash "$SCRIPT_DIR/Ubuntu.sh"

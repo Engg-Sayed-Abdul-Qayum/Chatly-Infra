@@ -53,7 +53,7 @@ runuser -u ubuntu -- docker ps
 echo "Jenkins and Docker integration completed."
 
 # ==================================================
-# 8. Node.js Installation
+# 8. AWS CLI Installation
 # ==================================================
 
-bash "$SCRIPT_DIR/NodeJs.sh"
+bash "$SCRIPT_DIR/AWS-CLI.sh"

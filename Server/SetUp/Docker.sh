@@ -1,62 +1,83 @@
-# This Script is used to Install Docker inside the Server only.
-
 #!/bin/bash
 
-# ---------------------------------------------------------------------------
-# 1. Docker Engine (official Docker apt repository)
-# ---------------------------------------------------------------------------
-if command -v docker >/dev/null 2>&1; then
-  warn "Docker already installed: $(docker --version) - skipping install"
-else
-  log "Installing Docker Engine"
+# This script is used to install Docker on Ubuntu.
 
-  # Remove conflicting/unofficial packages if present
-  for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do
-    $SUDO apt-get remove -y "$pkg" >/dev/null 2>&1 || true
-  done
+set -euo pipefail
 
-  $SUDO install -m 0755 -d /etc/apt/keyrings
-  curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-    | $SUDO gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
-  $SUDO chmod a+r /etc/apt/keyrings/docker.gpg
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-  echo \
-    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
-https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME:-$VERSION_CODENAME} stable" \
-    | $SUDO tee /etc/apt/sources.list.d/docker.list >/dev/null
+# ==================================================
+# 1. Docker Required Packages
+# ==================================================
 
-  $SUDO apt-get update -y
-  $SUDO apt-get install -y docker-ce docker-ce-cli containerd.io \
-    docker-buildx-plugin docker-compose-plugin
-fi 
+echo "Installing Docker dependencies..."
 
-log "Enabling and starting Docker"
-$SUDO systemctl enable --now docker
+apt-get update
+apt-get install -y ca-certificates curl
 
-# Allow the non-root user to run docker without sudo
-if ! id -nG "$TARGET_USER" | grep -qw docker; then
-  log "Adding '${TARGET_USER}' to the docker group"
-  $SUDO usermod -aG docker "$TARGET_USER"
-  NEED_RELOGIN=true
-else
-  NEED_RELOGIN=false
-fi
+# ==================================================
+# 2. Docker Repository Configuration
+# ==================================================
 
-# ---------------------------------------------------------------------------
-# 2. Verify
-# ---------------------------------------------------------------------------
-log "Installed versions"
-sudo docker --version
+install -m 0755 -d /etc/apt/keyrings
 
-# --------------------------------------------------------------------------
-# 3. Docker Final Check
-# --------------------------------------------------------------------------
-sudo systemctl enable --now docker
-sudo usermod -aG docker ubuntu
-newgrp docker
+curl -fsSL \
+https://download.docker.com/linux/ubuntu/gpg \
+-o /etc/apt/keyrings/docker.asc
 
-# --------------------------------------------------------------------------
-# 4. Docker Installation is done now adding Jenkins user to Docker group
-# --------------------------------------------------------------------------
+chmod a+r /etc/apt/keyrings/docker.asc
 
-./Jenkins-Docker.sh
+# ==================================================
+# 3. Docker Repository Addition
+# ==================================================
+
+. /etc/os-release
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME:-$VERSION_CODENAME} stable" \
+> /etc/apt/sources.list.d/docker.list
+
+# ==================================================
+# 4. Docker Installation
+# ==================================================
+
+apt-get update
+
+apt-get install -y \
+    docker-ce \
+    docker-ce-cli \
+    containerd.io \
+    docker-buildx-plugin \
+    docker-compose-plugin
+
+# ==================================================
+# 5. Docker Service Configuration
+# ==================================================
+
+systemctl enable --now docker
+
+# ==================================================
+# 6. Add Ubuntu User to Docker Group
+# ==================================================
+
+groupadd -f docker
+
+usermod -aG docker ubuntu
+
+# ==================================================
+# 7. Docker Installation Verification
+# ==================================================
+
+docker --version
+docker compose version
+
+systemctl is-active docker
+
+id ubuntu
+
+echo "Docker installation completed."
+
+# ==================================================
+# 8. Jenkins and Docker Integration
+# ==================================================
+
+bash "$SCRIPT_DIR/Jenkins-Docker.sh"

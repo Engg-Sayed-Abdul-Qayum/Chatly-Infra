@@ -1,27 +1,59 @@
-# This Script is used to Group Jenkins nad Docker inside the Server only.
-
 #!/bin/bash
 
-# Check Docker service
-sudo systemctl status docker
+# This script integrates Jenkins with Docker.
 
-# Check whether Jenkins user exists
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# ==================================================
+# 1. Docker Service Verification
+# ==================================================
+
+systemctl is-active docker
+
+# ==================================================
+# 2. Jenkins User Verification
+# ==================================================
+
 id jenkins
 
-# Add Jenkins user to Docker group
-sudo usermod -aG docker jenkins
+# ==================================================
+# 3. Add Jenkins User to Docker Group
+# ==================================================
 
-# Restart Jenkins
-sudo systemctl restart jenkins
+usermod -aG docker jenkins
 
-# Restart Docker
-sudo systemctl restart docker
+# ==================================================
+# 4. Restart Jenkins Service
+# ==================================================
 
-# Verify Docker access for Jenkins
-sudo -u jenkins -H docker version
+systemctl restart jenkins
 
-# ------------------------------------------------------------------------------------
-# 2. Added Jenkins user to Docker group and Now Installing Node.js inside the Server
-# ------------------------------------------------------------------------------------
+# ==================================================
+# 5. Jenkins Group Verification
+# ==================================================
 
-./Node.sh 
+id jenkins
+
+# ==================================================
+# 6. Verify Docker Access for Jenkins
+# ==================================================
+
+runuser -u jenkins -- docker --version
+
+runuser -u jenkins -- docker ps
+
+# ==================================================
+# 7. Verify Docker Access for Ubuntu
+# ==================================================
+
+runuser -u ubuntu -- docker ps
+
+echo "Jenkins and Docker integration completed."
+
+# ==================================================
+# 8. AWS CLI Installation
+# ==================================================
+
+bash "$SCRIPT_DIR/AWS-CLI.sh"

@@ -68,6 +68,15 @@ node --version
 echo "NPM:"
 npm --version
 
+echo "AWS CLI:"
+aws --version
+
+echo "Kind:"
+kind version
+
+echo "Kubectl:"
+kubectl version --client
+
 # ==================================================
 # 7. Jenkins Initial Administrator Password
 # ==================================================
@@ -100,3 +109,6 @@ fi
 echo "=========================================="
 echo "    SERVER SETUP COMPLETED SUCCESSFULLY"
 echo "=========================================="
+
+echo "You can now access Jenkins using :"
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
