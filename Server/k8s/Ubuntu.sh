@@ -29,13 +29,21 @@ echo "=================================================="
 echo " 3. Ubuntu Sudo Group Configuration"
 echo "=================================================="
 
-usermod -aG sudo ubuntu
+sudo usermod -aG sudo ubuntu
 
 echo "=================================================="
 echo " 4. Ubuntu User Verification"
 echo "=================================================="
 
 id ubuntu
+
+echo "=================================================="
+echo " 5. Automatic Root Privilege Configuration"
+echo "=================================================="
+
+if [[ "$EUID" -ne 0 ]]; then
+    exec sudo bash "$0" "$@"
+fi
 
 echo "=================================================="
 echo " 5. Docker Installation"
