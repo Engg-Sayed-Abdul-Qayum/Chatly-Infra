@@ -31,19 +31,19 @@ echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
 sudo apt update
-sudo apt install jenkins
+sudo apt install jenkins -y
 
 echo "=================================================="
 echo " 5. Jenkins Service Configuration"
 echo "=================================================="
 
-systemctl enable --now jenkins
+sudo systemctl enable --now jenkins
 
 echo "=================================================="
 echo " 6. Jenkins Installation Verification"
 echo "=================================================="
 
-systemctl is-active jenkins
+sudo systemctl is-active jenkins
 
 echo "Jenkins installation completed."
 
