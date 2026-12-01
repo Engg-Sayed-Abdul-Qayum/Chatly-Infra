@@ -80,4 +80,4 @@ echo "=================================================="
 echo " 8. Jenkins and Docker Integration"
 echo "=================================================="
 
-bash "$SCRIPT_DIR/Jenkins-Docker.sh"
+./Jenkins-Docker.sh

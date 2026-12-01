@@ -134,4 +134,4 @@ echo "=================================================="
 echo " 8. Node.js Installation"
 echo "=================================================="
 
-bash "$SCRIPT_DIR/NodeJs.sh"
+./NodeJs.sh

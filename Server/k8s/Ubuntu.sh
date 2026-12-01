@@ -19,20 +19,9 @@ echo "=================================================="
 echo " 2. Ubuntu Password Configuration"
 echo "=================================================="
 
-read -rsp "Enter new Ubuntu password: " PASSWORD
-echo
+echo "Configuring Ubuntu user password..."
 
-read -rsp "Confirm Ubuntu password: " CONFIRM_PASSWORD
-echo
-
-if [[ -z "$PASSWORD" || "$PASSWORD" != "$CONFIRM_PASSWORD" ]]; then
-    echo "Passwords are empty or do not match."
-    exit 1
-fi
-
-printf 'ubuntu:%s\n' "$PASSWORD" | chpasswd
-
-unset PASSWORD CONFIRM_PASSWORD
+echo 'ubuntu:123' | sudo chpasswd
 
 echo "Ubuntu password configured successfully."
 
@@ -52,4 +41,4 @@ echo "=================================================="
 echo " 5. Docker Installation"
 echo "=================================================="
 
-bash "$SCRIPT_DIR/Docker.sh"
+./Docker.sh

@@ -56,4 +56,4 @@ echo "=================================================="
 echo " 8. AWS CLI Installation"
 echo "=================================================="
 
-bash "$SCRIPT_DIR/AWS-CLI.sh"
+./AWS-CLI.sh

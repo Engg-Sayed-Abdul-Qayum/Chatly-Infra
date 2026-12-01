@@ -31,4 +31,4 @@ echo "=================================================="
 echo " 4. KIND and kubernetes Installation"
 echo "=================================================="
 
-bash "$SCRIPT_DIR/Kind.sh"
+./Kind.sh
