@@ -1,14 +1,14 @@
 #!/bin/bash
 
-# This script is used to install AWS CLI on Ubuntu.
+echo "This script is used to install AWS CLI on Ubuntu."
 
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
-# ---------------------------------------------------------------------------
-# 1. Install dependencies
-# ---------------------------------------------------------------------------
+echo "=================================================="
+echo " 1. Install dependencies"
+echo "=================================================="
 
 log "Installing AWS CLI dependencies"
 
@@ -19,9 +19,9 @@ $SUDO apt-get install -y \
     unzip \
     ca-certificates
 
-# ---------------------------------------------------------------------------
-# 2. Install AWS CLI
-# ---------------------------------------------------------------------------
+echo "=================================================="
+echo " 2. Install AWS CLI"
+echo "=================================================="
 
 if command -v aws >/dev/null 2>&1; then
 
@@ -48,9 +48,9 @@ else
 
 fi
 
-# ---------------------------------------------------------------------------
-# 3. Verification
-# ---------------------------------------------------------------------------
+echo "=================================================="
+echo " 3. Verification"
+echo "=================================================="
 
 log "Verifying AWS CLI installation"
 
@@ -58,8 +58,8 @@ aws --version
 
 log "AWS CLI installation completed"
 
-# ==================================================
-# 4. KIND and kubernetes Installation
-# ==================================================
+echo "=================================================="
+echo " 4. KIND and kubernetes Installation"
+echo "=================================================="
 
 bash "$SCRIPT_DIR/Kind.sh"

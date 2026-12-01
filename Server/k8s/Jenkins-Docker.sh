@@ -1,59 +1,59 @@
 #!/bin/bash
 
-# This script integrates Jenkins with Docker.
+echo "This script integrates Jenkins with Docker."
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# ==================================================
-# 1. Docker Service Verification
-# ==================================================
+echo "=================================================="
+echo " 1. Docker Service Verification"
+echo "=================================================="
 
 systemctl is-active docker
 
-# ==================================================
-# 2. Jenkins User Verification
-# ==================================================
+echo "=================================================="
+echo " 2. Jenkins User Verification"
+echo "=================================================="
 
 id jenkins
 
-# ==================================================
-# 3. Add Jenkins User to Docker Group
-# ==================================================
+echo "=================================================="
+echo " 3. Add Jenkins User to Docker Group"
+echo "=================================================="
 
 usermod -aG docker jenkins
 
-# ==================================================
-# 4. Restart Jenkins Service
-# ==================================================
+echo "=================================================="
+echo " 4. Restart Jenkins Service"
+echo "=================================================="
 
 systemctl restart jenkins
 
-# ==================================================
-# 5. Jenkins Group Verification
-# ==================================================
+echo "=================================================="
+echo " 5. Jenkins Group Verification"
+echo "=================================================="
 
 id jenkins
 
-# ==================================================
-# 6. Verify Docker Access for Jenkins
-# ==================================================
+echo "=================================================="
+echo " 6. Verify Docker Access for Jenkins"
+echo "=================================================="
 
 runuser -u jenkins -- docker --version
 
 runuser -u jenkins -- docker ps
 
-# ==================================================
-# 7. Verify Docker Access for Ubuntu
-# ==================================================
+echo "=================================================="
+echo " 7. Verify Docker Access for Ubuntu"
+echo "=================================================="
 
 runuser -u ubuntu -- docker ps
 
 echo "Jenkins and Docker integration completed."
 
-# ==================================================
-# 8. AWS CLI Installation
-# ==================================================
+echo "=================================================="
+echo " 8. AWS CLI Installation"
+echo "=================================================="
 
 bash "$SCRIPT_DIR/AWS-CLI.sh"

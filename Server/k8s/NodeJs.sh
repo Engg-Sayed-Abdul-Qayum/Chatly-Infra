@@ -1,19 +1,19 @@
 #!/bin/bash
 
-# This script installs Node.js and verifies server setup.
+echo "This script installs Node.js and verifies server setup."
 
 set -euo pipefail
 
-# ==================================================
-# 1. Node.js Required Packages
-# ==================================================
+echo "=================================================="
+echo " 1. Node.js Required Packages"
+echo "=================================================="
 
 apt-get update
 apt-get install -y curl ca-certificates
 
-# ==================================================
-# 2. Node.js Repository Configuration
-# ==================================================
+echo "=================================================="
+echo " 2. Node.js Repository Configuration"
+echo "=================================================="
 
 curl -fsSL https://deb.nodesource.com/setup_24.x \
 -o /tmp/nodesource_setup.sh
@@ -22,29 +22,29 @@ bash /tmp/nodesource_setup.sh
 
 rm -f /tmp/nodesource_setup.sh
 
-# ==================================================
-# 3. Node.js Installation
-# ==================================================
+echo "=================================================="
+echo " 3. Node.js Installation"
+echo "=================================================="
 
 apt-get install -y nodejs
 
-# ==================================================
-# 4. Node.js Installation Verification
-# ==================================================
+echo "=================================================="
+echo " 4. Node.js Installation Verification"
+echo "=================================================="
 
 node --version
 npm --version
 
-# ==================================================
-# 5. Verify Node.js Access for Jenkins
-# ==================================================
+echo "=================================================="
+echo " 5. Verify Node.js Access for Jenkins"
+echo "=================================================="
 
 runuser -u jenkins -- node --version
 runuser -u jenkins -- npm --version
 
-# ==================================================
-# 6. Complete Server Verification
-# ==================================================
+echo "=================================================="
+echo " 6. Complete Server Verification"
+echo "=================================================="
 
 echo "=========================================="
 echo "       SERVER INSTALLATION SUMMARY"
@@ -77,9 +77,9 @@ kind version
 echo "Kubectl:"
 kubectl version --client
 
-# ==================================================
-# 7. Jenkins Initial Administrator Password
-# ==================================================
+echo "=================================================="
+echo " 7. Jenkins Initial Administrator Password"
+echo "=================================================="
 
 JENKINS_PASSWORD="/var/lib/jenkins/secrets/initialAdminPassword"
 

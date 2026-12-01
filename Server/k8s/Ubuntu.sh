@@ -1,23 +1,23 @@
 #!/bin/bash
 
-# This script is used to set the Ubuntu user password.
+echo "This script is used to set the Ubuntu user password."
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# ==================================================
-# 1. Ubuntu User Verification
-# ==================================================
+echo "=================================================="
+echo " 1. Ubuntu User Verification"
+echo "=================================================="
 
 if ! id ubuntu >/dev/null 2>&1; then
     echo "Ubuntu user does not exist."
     exit 1
 fi
 
-# ==================================================
-# 2. Ubuntu Password Configuration
-# ==================================================
+echo "=================================================="
+echo " 2. Ubuntu Password Configuration"
+echo "=================================================="
 
 read -rsp "Enter new Ubuntu password: " PASSWORD
 echo
@@ -36,20 +36,20 @@ unset PASSWORD CONFIRM_PASSWORD
 
 echo "Ubuntu password configured successfully."
 
-# ==================================================
-# 3. Ubuntu Sudo Group Configuration
-# ==================================================
+echo "=================================================="
+echo " 3. Ubuntu Sudo Group Configuration"
+echo "=================================================="
 
 usermod -aG sudo ubuntu
 
-# ==================================================
-# 4. Ubuntu User Verification
-# ==================================================
+echo "=================================================="
+echo " 4. Ubuntu User Verification"
+echo "=================================================="
 
 id ubuntu
 
-# ==================================================
-# 5. Docker Installation
-# ==================================================
+echo "=================================================="
+echo " 5. Docker Installation"
+echo "=================================================="
 
 bash "$SCRIPT_DIR/Docker.sh"
